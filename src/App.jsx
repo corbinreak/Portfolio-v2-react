@@ -10,6 +10,7 @@ import Project1  from './Components/Project1';
 import Project2  from './Components/Project2';
 import Project3 from './Components/Project3';
 import Project4 from './Components/Project4';
+import ChromeExtension from './Components/chromeExtension';
 
 import './App.css';
 
@@ -38,6 +39,7 @@ import './App.css';
               <Route path="/Project2" element={<Project2 darkMode={darkMode} setDarkMode={setDarkMode} />} />
               <Route path="/Project3" element={<Project3 darkMode={darkMode} setDarkMode={setDarkMode} />} />
               <Route path="/Project4" element={<Project4 darkMode={darkMode} setDarkMode={setDarkMode} />} />
+              <Route path="/chromeExtension" element={<ChromeExtension darkMode={darkMode} setDarkMode={setDarkMode} />} />
           </Routes>
         </div>
       </>
