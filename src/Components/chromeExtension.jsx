@@ -87,7 +87,7 @@ function ChromeExtension({ darkMode, setDarkMode }) {
                 {/* Image Section */}
                 <div style={imageContainerStyle}>
                     <img src={vinSightClose} alt="VIN-SIGHT Chrome Extension" style={imgStyle} />
-                </div>
+                </div> 
             </div>
         </div>
     </>
