@@ -3,7 +3,7 @@ import Project1 from '../assets/Portfoliov1.png';
 import Jammming from '../assets/Jammming.png';
 import ABC from '../assets/ABC-Studio-Fitness.png';
 import Project4 from '../assets/PC_BUILDERZ.png';
-import vinSight from '../assets/VIN-SIGHT1.jpg'; 
+import vinSight from '../assets/VIN-SIGHT2.jpg'; 
 import { Link } from 'react-router-dom';
 
 

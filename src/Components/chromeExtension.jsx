@@ -1,9 +1,34 @@
-import React from 'react';
+import React, { useState } from 'react';
 import vinSightClose from '../assets/VIN-SIGHT-CLOSEUP.jpg';
+import vinSightExample from '../assets/VIN-SIGHT2.jpg';
+import vinSightExampleFurther from '../assets/VIN-SIGHT3.jpg';
+import vinSightCloseupExtended from '../assets/VIN-SIGHT-CLOSEUP2.jpg';
+import vinSightCloseupFurExtended from '../assets/VIN-SIGHT-CLOSEUP3.jpg';
 import { Link } from 'react-router-dom';
 
 function ChromeExtension({ darkMode, setDarkMode }) {
-     const containerStyle = {
+    // SlideShow logic 
+    const [slideIndex, setSlideIndex] = useState(0)
+    
+    // Image Array for the slideshow
+    const slides = [
+        { src: vinSightClose, alt: 'VIN-SIGHT Chrome Extension', caption: 'VIN-SIGHT Chrome Extension - Main Interface' },
+        { src: vinSightExample, alt: 'VIN-SIGHT Example 1', caption: 'VIN-SIGHT Example 1 - Detailed View' },
+        { src: vinSightExampleFurther, alt: 'VIN-SIGHT Example 2', caption: 'VIN-SIGHT Example 2 - Further Details' },
+        { src: vinSightCloseupExtended, alt: 'VIN-SIGHT Closeup Extended', caption: 'VIN-SIGHT Closeup Extended - Extended View' },
+        { src: vinSightCloseupFurExtended, alt: 'VIN-SIGHT Closeup Further Extended', caption: 'VIN-SIGHT Closeup Further Extended - Further Extended View' },
+    ]
+    
+    const moveSlide = (n) => {
+        setSlideIndex((prev) => {
+            let next = prev + n;
+            if (next >= slides.length) return 0; // Loop back to first slide
+            if (next < 0) return slides.length - 1; // Loop back to last slide
+            return next;
+        })
+    }
+    
+    const containerStyle = {
        maxWidth: '1200px',
        margin: '40px auto',
        padding: '40px 20px',
@@ -23,14 +48,53 @@ function ChromeExtension({ darkMode, setDarkMode }) {
         gap: '40px',
     };
 
+    const slideshowContainerStyle = {
+        position: 'relative',
+        maxWidth: '800px',
+        margin: 'auto',
+        textAlign: 'center',
+        lineHeight: 0,
+    }
+
+    const arrowStyle = {
+        cursor: 'pointer',
+        postiion: 'absolute',
+        top: '5px',
+        width: 'auto',
+        top: '50%',
+        padding: '16px',
+        color: 'white',
+        fontWeight: 'bold',
+        fontSize: '18px',
+        transition: '0.6 ease',
+        borderRadius: ' 0 3px 3px 0',
+        userSelect: 'none',
+        backgroundColor: 'rgba(0,0,0,0.3)',
+        border: 'none',
+        textDecoration: 'none',        
+    }
+
+    const dotStyle = (index) => ({
+        cursor: 'pointer',
+        height: '15px',
+        width: '15px',
+        margin: '0 2px',
+        backgroundColor: slideIndex === index ? (darkMode ? '#fff' : '#717171') : '#bbb',
+        borderRadius: '50%',
+        display: 'inline-block',
+        transition: 'background-color 0.6s ease',
+        border: 'none'
+    })
+
     const imageContainerStyle = {
         textAlign: 'center',
     };
 
     const imgStyle = {
         maxWidth: '100%',
+        maxHeight: '650px',
         width: 'auto',
-        height: 'auto',
+        height: '100%',
         borderRadius: '12px',
         boxShadow: darkMode ? '0 8px 24px rgba(255, 255, 255, 0.1)' : '0 0 10px rgba(0, 0, 0, 0.15)',
     };
@@ -85,12 +149,23 @@ function ChromeExtension({ darkMode, setDarkMode }) {
             </div>
 
             <div style={contentStyle}>
-                {/* Image Section */}
-                <div style={imageContainerStyle}>
-                    <img src={vinSightClose} alt="VIN-SIGHT Chrome Extension" style={imgStyle} />
-                </div> 
+                {/* Image / Slide ShowSection */}
+                <div style={slideshowContainerStyle}>
+                    
+                    <img src={slides[slideIndex].src} alt={slides[slideIndex].alt} style={imgStyle} />
+                    <div style= {{ color: darkMode ? '#fff' : '#333', padding: '15px 0'}}>
+                        {slides[slideIndex].caption}
+                    </div>
+                    
+                    <div style={{ padding: '8px 12px', margin: '8px',  position: 'relative', top: 0, color: darkMode ? '#fff' : '#333', marginLeft: '30px'}}>
+                        {slideIndex + 1} / {slides.length}
+                    </div>
+               
 
-                <section style={sectionStyle}>
+                    <button style={{ ...arrowStyle, left: 0, borderRadius: '3px 0 0 3px'}} onClick={() => moveSlide(-1)}>&#10094;</button>
+                    <button style={{ ...arrowStyle, right: 0, borderRadius: '0 3px 3px 0'}} onClick={() => moveSlide(1)}>&#10095;</button>
+                </div>
+                 <section style={sectionStyle}>
                     <h2>Project Overview</h2>
                     <p style={{ fontSize: '16px', color: darkMode ? '#cccccc' : '#666666' }}>
                         In a fast-paced service drive, every minute spent digging through outdated 
