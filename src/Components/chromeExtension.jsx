@@ -73,17 +73,6 @@ function ChromeExtension({ darkMode, setDarkMode }) {
         textDecoration: 'none',        
     }
 
-    const dotStyle = (index) => ({
-        cursor: 'pointer',
-        height: '15px',
-        width: '15px',
-        margin: '0 2px',
-        backgroundColor: slideIndex === index ? (darkMode ? '#fff' : '#717171') : '#bbb',
-        borderRadius: '50%',
-        display: 'inline-block',
-        transition: 'background-color 0.6s ease',
-        border: 'none'
-    })
 
     const imageContainerStyle = {
         textAlign: 'center',
@@ -156,7 +145,7 @@ function ChromeExtension({ darkMode, setDarkMode }) {
                         {slides[slideIndex].caption}
                     </div>
                     
-                    <div style={{ padding: '8px 12px', margin: '8px',  position: 'relative', top: 0, color: darkMode ? '#fff' : '#333', marginLeft: '30px'}}>
+                    <div style={{  position: 'relative', top: '18px', color: darkMode ? '#fff' : '#333'}}>
                         {slideIndex + 1} / {slides.length}
                     </div>
                
