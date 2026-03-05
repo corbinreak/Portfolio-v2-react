@@ -58,15 +58,14 @@ function ChromeExtension({ darkMode, setDarkMode }) {
 
     const arrowStyle = {
         cursor: 'pointer',
-        postiion: 'absolute',
-        top: '5px',
+        position: 'absolute',
         width: 'auto',
         top: '50%',
         padding: '16px',
         color: 'white',
         fontWeight: 'bold',
         fontSize: '18px',
-        transition: '0.6 ease',
+        transition: '0.6s ease',
         borderRadius: ' 0 3px 3px 0',
         userSelect: 'none',
         backgroundColor: 'rgba(0,0,0,0.3)',
