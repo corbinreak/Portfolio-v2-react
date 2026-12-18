@@ -34,6 +34,7 @@
   "license": "MIT",
   "allowScripts": {
     "core-js@2.6.12": true,
-    "esbuild@0.27.2": true
+    "esbuild@0.27.2": true,
+    "fsevents@2.3.3": true
   }
 }
