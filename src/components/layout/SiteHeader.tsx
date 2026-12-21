@@ -23,7 +23,7 @@ export function SiteHeader() {
           <span>Corbin Reak</span>
         </Link>
       </div>
-      <div id="right-side" className="justify-inbetween">
+      <div id="right-side" className="justify-">
         <nav
           className="h-full text-muted flex justify-end"
           aria-label="Primary"
