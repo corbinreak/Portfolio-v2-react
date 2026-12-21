@@ -10,6 +10,7 @@ import { NotFound } from "./pages/NotFound";
 import { Button } from "./components/ui/Button";
 import { TextLink } from "./components/ui/TextLink";
 import { ProjectCard } from "./components/home/ProjectCard";
+import React from "react";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -56,5 +57,5 @@ createRoot(document.getElementById("root")!).render(
         </Routes>
       </main>
     </BrowserRouter>
-  </StrictMode>,
+  </StrictMode>
 );
