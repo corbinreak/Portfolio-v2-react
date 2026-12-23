@@ -2,13 +2,14 @@ import React from "react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";
+import { MobileMenu } from "./MobileMenu";
 
 export function SiteHeader() {
   const [activeTab, setActiveTab] = useState<
     "home" | "projects" | "about" | "about-me-life" | "contact"
   >("home");
   return (
-    <header className="sticky top-0 z-40 h-16 items-center px-6 border-b border-line bg-bg/80 backdrop-blur flex justify-between">
+    <header className="sticky top-0 z-40 h-16 items-center px-6 border-b border-line bg-bg/80 backdrop-blur flex justify-between ">
       <div id="left-side">
         <Link
           to="/"
@@ -26,8 +27,9 @@ export function SiteHeader() {
         </Link>
       </div>
       <div id="right-side" className="flex h-full items-center gap-8">
+        <MobileMenu />
         <nav
-          className="h-full text-muted flex items-center"
+          className="hidden h-full text-muted items-center md:flex"
           aria-label="Primary"
         >
           <ul className="inline-flex h-full items-center list-none gap-8">
@@ -75,12 +77,12 @@ export function SiteHeader() {
             </li>
           </ul>
         </nav>
-        <Button variant="secondary" size="sm" href="/resume.pdf">
-          Resume
-        </Button>
+        <div className="hidden md:block">
+          <Button variant="secondary" size="sm" href="/resume.pdf">
+            Resume
+          </Button>
+        </div>
       </div>
     </header>
   );
 }
-
-export default SiteHeader;
