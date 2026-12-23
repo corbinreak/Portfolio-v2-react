@@ -3,7 +3,7 @@ import React from "react";
 export function SiteFooter() {
   return (
     <footer className="w-full border-t border-line bg-bg">
-      <div className="mx-auto flex min-h-32 w-full max-w-container flex-col justify-between gap-6 px-5 py-8 md:flex-row md:items-center md:px-10 md:py-0">
+      <div className="flex min-h-32 w-full flex-col justify-between gap-6 px-5 py-8 md:flex-row md:items-center md:px-10 md:py-0">
         {/* Brand & copyright */}
         <div id="left-side" className="flex flex-col gap-1.5">
           <div className="inline-flex items-center gap-2 font-mono text-small text-fg">
