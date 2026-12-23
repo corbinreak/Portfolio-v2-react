@@ -5,7 +5,7 @@ const LINKS = [
   { label: "Projects", href: "/case-study" },
   { label: "About", href: "/about" },
   { label: "About me & My Life", href: "/about#life" },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 export function MobileMenu() {

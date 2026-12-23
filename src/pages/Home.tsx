@@ -1,11 +1,17 @@
 import React from "react";
+import { Hero } from "../components/home/Hero";
 
 export function Home() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-bg text-fg p-4">
-      <h1 className="text-display text-led p-8">Welcome to the Home Page</h1>
-      <p className="text-body text-muted mt-8">Home Page Coming Soon!</p>
-    </div>
+    <>
+      {/* 1: Hero Section */}
+      <Hero />
+      {/* 2: Featured Projects Section */}
+      {/* 3: AboutBlurb Section */}
+      {/* 4: Life Teaser Section */}
+      {/* 5: Resume CTA Section */}
+      {/* 6: Contact Section */}
+    </>
   );
 }
 
