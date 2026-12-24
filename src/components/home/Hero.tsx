@@ -45,7 +45,7 @@ export function Hero() {
               </a>
             </Button>
             <a
-              className="text-small text-accent inline-flex items-center justify-center link-led"
+              className="link-led text-small text-accent inline-flex items-center justify-center transition-colors duration-fast hover:text-fg"
               href="/#about#life"
             >
               About Me & My Life

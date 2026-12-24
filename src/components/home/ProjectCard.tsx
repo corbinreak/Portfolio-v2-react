@@ -1,11 +1,5 @@
-export type Project = {
-  image: string;
-  imageAlt: string;
-  kicker: string;
-  title: string;
-  caseHref: string;
-  summary: string;
-};
+import React from "react";
+import type { Project } from "../../data/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
